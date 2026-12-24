@@ -1,0 +1,46 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "GNCO-1M",
+  "version": "0.1.0",
+  "datePublished": "2026-12-24",
+  "description": "O(d)-memory deterministic global non-convex optimizer in Rust + Python/PyTorch/Triton/JAX with batched degree-3 Remez 2D spectral preconditioning, blockwise INT8/sqrt(v)-UINT8 quantized states, and zero-materialization DDP/FSDP2 distributed Gram sharding.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/grizlizora/gnco-1m",
+  "url": "https://github.com/grizlizora/gnco-1m",
+  "programmingLanguage": [
+    "Rust",
+    "Python",
+    "C++"
+  ],
+  "operatingSystem": [
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "runtimePlatform": [
+    "Python >= 3.11",
+    "Rust 2021",
+    "CUDA / Triton",
+    "JAX / XLA",
+    "Apple Silicon MPS"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "grizlizora"
+    }
+  ],
+  "keywords": [
+    "global non-convex optimization",
+    "O(d) memory optimizer",
+    "signed-secant metric",
+    "degree-3 Remez polar express",
+    "relativistic Zhang-Hager ledger",
+    "Triton GPU kernels",
+    "INT8 quantized optimizer state",
+    "FSDP2 DTensor distributed Gram",
+    "PyTorch",
+    "JAX"
+  ]
+}

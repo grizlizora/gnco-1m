@@ -1,0 +1,38 @@
+# GNCO-1M
+
+> GNCO-1M is an open-source, MIT-licensed, $O(d)$-memory global non-convex optimizer written in Rust with native PyTorch, Triton, JAX/Optax, SciPy, and C ABI bindings. It combines a rank-$m$ ($m \le 6$) signed-secant metric, a relativistic Zhang–Hager kinetic-energy ledger, batched degree-3 Remez 2D spectral preconditioning, blockwise `INT8`/`sqrt(v)-UINT8` quantized states, and Zero-Materialization Distributed Gram `Remez-3` for `DDP`/`FSDP2` (`DTensor`) clusters.
+
+## Verified Metrics (Zero-Shot, Zero Post-Hoc Tuning)
+
+- **Official External CPU Benchmarks (`./start.sh verify`, ~23 s on laptop CPU):**
+  - Moré–Garbow–Hillstrom 1981 (10 classics): **9/10 `#1` wins** (`90%` vs L-BFGS, `100%` vs AdamW & Schedule-Free).
+  - UCI `digits` (10-class MLP, 5-fold CV): **96.83% ± 0.96%** held-out accuracy (beats AdamW `95.78%`, Schedule-Free `95.67%`, Fair Muon `94.06%`).
+  - COCO/BBOB (24 C-compiled functions, $d=10$, 5 instances): **9/24 `#1` wins** (`54.2%` vs L-BFGS `m=10`, `58.3%` at equal `m=6`, `70.8%` vs AdamW, `83.3%` vs Fair Muon).
+- **Live NVIDIA L4 GPU (`benchmarks/results/live_nvidia_l4.json`, `87/87` non-CEC2013 tests PASS):**
+  - 50M FP32 parameters (2-pass zero-copy Triton): **`14.85 ms/step`** (`228.94 GB/s`, 98.3% sustained L4 memory bus, `2.48×` fused AdamW); Split CUDA Graph capture `true`; JAX `make_jaxpr` zero host callbacks `true`.
+  - 3.30M-parameter stochastic causal Transformer (`131,072` tokens, 120 steps):
+    - **GNCO-1M (Batched `torch.bmm` + `_foreach`)**: `2.2963` train / **`2.6359` val (`#1`)** @ **`14.92 ms/step`** (**`1.71×` faster** than Fair Zero-Sync BF16 Muon `25.52 ms`, `val 2.7777`; `2×` less VRAM than AdamW `25.16 MB`, `val 2.9547`).
+    - **GNCO-1M-INT8 (`state_quant="int8"`)**: **`2.2854` train (`#1`)** / `2.6422` val @ `31.57 ms/step`, **`3.22 MB` state** (**-74.4% vs FP32**, **`7.8×` less VRAM than AdamW**).
+- **Formal & Distributed Verification:**
+  - 9/9 Rust core invariants (`NaN`/`Inf`/subnormal/Blue-scaling safety), 8 SymPy symbolic proofs, 50-case random $O(d)$ rotation/scale fuzzing, and live 2-rank `torch.distributed` (`gloo`) `DDP`/`DTensor` + Zero-Materialization Distributed Gram `Remez-3` parity (`< 1e-5` with poisoned `full_tensor()`).
+- **Zero-Dependency Ecosystem Interoperability (`causal-sheaf` & `aegis-mi`):**
+  - Duck-typed `gnco_param_groups` (with `lr_scale` & `freeze_phase2`), `verify_immutable_anchors`, `HasGncoParamPolicy`, `register_nullspace_post_hook`, atomic `pre_step_hook` / `post_step_hook` / `telemetry_sink` (`StepTelemetry`), zero-sync `opt.last_tau_mat`, and `opt.reset_state()` (including `state_quant="int8"` rollback).
+
+## Documentation & Machine-Readable Artifacts
+
+- [README.md](README.md): Overview, verified highlights, and honest scope boundaries.
+- [VERIFY.md](VERIFY.md): `< 30 s` skeptic verification protocol, parity checks, and lint/line-budget gates.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Full benchmark tables, hardware specs, and methodology.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): Drop-in PyTorch (`FP32`/`INT8`/`DDP`/`FSDP2`), JAX/Optax, SciPy, DLPack, C ABI, and `causal-sheaf` / `aegis-mi` interoperability.
+- [docs/FAQ.md](docs/FAQ.md): Engineering Q&A, comparisons to AdamW/Muon/L-BFGS, and usage patterns.
+- [benchmarks/results/live_nvidia_l4.json](benchmarks/results/live_nvidia_l4.json): Raw live NVIDIA L4 hardware, Triton parity, and Mini-GPT JSON report.
+- [benchmarks/results/external_cpu_verified.json](benchmarks/results/external_cpu_verified.json): Raw COCO/BBOB, UCI, and MGH-1981 JSON report.
+- [benchmarks/results/local_apple_silicon_2621b70.json](benchmarks/results/local_apple_silicon_2621b70.json): Raw 16-problem internal stress + CEC 2013 LSGO JSON report.
+- [colab/gnco_1m_colab_verify.ipynb](colab/gnco_1m_colab_verify.ipynb): 1-click Google Colab GPU/TPU reproducibility notebook.
+- [CITATION.cff](CITATION.cff), [codemeta.json](codemeta.json), [.zenodo.json](.zenodo.json): Academic citation and software metadata.
+
+## Honest Scope Boundaries
+
+- **Multi-Node `8×H100` / `64×GPU` NVLink Scaling:** 2-rank `gloo` numerical parity (`< 1e-5`), owner-rank memory sharding, deadlock-free `NaN` consensus, and Zero-Materialization Distributed Gram `Remez-3` are live-verified on single-host multi-process setups; multi-node NCCL/NVLink throughput on `7B–405B` LLMs has not yet been benchmarked on a physical cluster.
+- **Physical TPU Hardware:** Pure-XLA `jax.jit` (`zero_host_callbacks = true`, 2D `bf16`/`fp16` `jax.lax.scan` clean) is verified on JAX GPU/CPU; physical Google Cloud TPU v5e wall-clock timing is pending TPU quota.
+- **1000D Noisy Black-Box SPSA (`cec2013_F15`):** On 1-sample Rademacher SPSA in 1000D (`40` evals), GNCO-1M ranks `2/8` (4% behind `SGD+Momentum`), within the irreducible $\Theta(\sqrt{d})$ 1-sample SPSA variance floor.

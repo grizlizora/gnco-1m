@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use GNCO-1M in academic or industrial work, please cite it using the metadata below."
+title: "GNCO-1M: O(d)-Memory Deterministic Global Non-Convex Optimizer"
+version: "0.1.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/grizlizora/gnco-1m"
+url: "https://github.com/grizlizora/gnco-1m"
+authors:
+  - name: "grizlizora"
+abstract: >-
+  GNCO-1M is an O(d)-memory, formula-deterministic global non-convex optimizer
+  implemented in Rust with Python, PyTorch, Triton, JAX/Optax, SciPy, and C ABI
+  bindings. It unifies a compact signed-secant metric, a relativistic Zhang-Hager
+  kinetic-energy ledger, batched degree-3 Remez 2D spectral preconditioning,
+  blockwise INT8/sqrt(v)-UINT8 quantized optimizer states, and zero-materialization
+  distributed Gram Remez-3 for DDP and FSDP2 (DTensor) training.
+keywords:
+  - non-convex optimization
+  - global optimization
+  - deep learning optimizer
+  - quasi-newton
+  - spectral preconditioning
+  - remez polynomial
+  - triton kernels
+  - rust
+  - pytorch
+  - distributed training
+  - fsdp
+  - quantized optimizer

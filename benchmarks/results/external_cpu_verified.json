@@ -1,0 +1,598 @@
+{
+  "git_sha": "a3b578c",
+  "zero_posthoc_offset": true,
+  "suites": {
+    "bbob": {
+      "suite": "coco_bbob",
+      "cocoex_version": "2.8.4",
+      "dim": 10,
+      "instances": 5,
+      "max_evals": 120,
+      "zero_posthoc_offset": true,
+      "gnco_rank1_wins": 10,
+      "total_functions": 24,
+      "gnco_win_rate_vs": {
+        "L-BFGS": "14/24 (58.3%)",
+        "AdamW": "17/24 (70.8%)",
+        "Muon": "20/24 (83.3%)",
+        "Schedule-Free": "19/24 (79.2%)",
+        "SGD+Momentum": "19/24 (79.2%)"
+      },
+      "functions": [
+        {
+          "fid": 1,
+          "id": "bbob_f01_d10",
+          "median_gap": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 0.0,
+            "AdamW": 0.05669649,
+            "Muon": 0.06007646,
+            "Schedule-Free": 2.6953963,
+            "SGD+Momentum": 1.62e-06
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 2,
+          "id": "bbob_f02_d10",
+          "median_gap": {
+            "GNCO-1M": 103.34132575,
+            "L-BFGS": 25.31071472,
+            "AdamW": 298.21009476,
+            "Muon": 86475.08517596,
+            "Schedule-Free": 204694.18863333,
+            "SGD+Momentum": 9244.69500093
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 3,
+          "id": "bbob_f03_d10",
+          "median_gap": {
+            "GNCO-1M": 219.88130181,
+            "L-BFGS": 106.46000708,
+            "AdamW": 140.28806066,
+            "Muon": 147.00875873,
+            "Schedule-Free": 251.71946256,
+            "SGD+Momentum": 162.43571693
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 4,
+          "id": "bbob_f04_d10",
+          "median_gap": {
+            "GNCO-1M": 196.00428738,
+            "L-BFGS": 152.22408985,
+            "AdamW": 195.00307266,
+            "Muon": 142.94751288,
+            "Schedule-Free": 195.00257837,
+            "SGD+Momentum": 179.42458136
+          },
+          "winner": "Muon",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 5,
+          "id": "bbob_f05_d10",
+          "median_gap": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 0.0,
+            "AdamW": 0.0,
+            "Muon": 73.3921699,
+            "Schedule-Free": 69.68254237,
+            "SGD+Momentum": 0.0
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 6,
+          "id": "bbob_f06_d10",
+          "median_gap": {
+            "GNCO-1M": 0.15314053,
+            "L-BFGS": 4.00520606,
+            "AdamW": 37.31521843,
+            "Muon": 108.44982349,
+            "Schedule-Free": 106.43242882,
+            "SGD+Momentum": 29.24077655
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 7,
+          "id": "bbob_f07_d10",
+          "median_gap": {
+            "GNCO-1M": 355.782184,
+            "L-BFGS": 355.782184,
+            "AdamW": 355.782184,
+            "Muon": 355.782184,
+            "Schedule-Free": 355.782184,
+            "SGD+Momentum": 355.782184
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 8,
+          "id": "bbob_f08_d10",
+          "median_gap": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 1e-08,
+            "AdamW": 105.86179064,
+            "Muon": 147.77412956,
+            "Schedule-Free": 516.53507274,
+            "SGD+Momentum": 17.65383247
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 9,
+          "id": "bbob_f09_d10",
+          "median_gap": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 0.0,
+            "AdamW": 0.51014703,
+            "Muon": 3.35404211,
+            "Schedule-Free": 1.56606491,
+            "SGD+Momentum": 12.24749315
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 10,
+          "id": "bbob_f10_d10",
+          "median_gap": {
+            "GNCO-1M": 156.63297575,
+            "L-BFGS": 9.03959108,
+            "AdamW": 46012.74068873,
+            "Muon": 71794.60394585,
+            "Schedule-Free": 167794.61542849,
+            "SGD+Momentum": 23790.35771842
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 11,
+          "id": "bbob_f11_d10",
+          "median_gap": {
+            "GNCO-1M": 0.01597995,
+            "L-BFGS": 0.06625186,
+            "AdamW": 50.06178583,
+            "Muon": 155.94113426,
+            "Schedule-Free": 58.25417747,
+            "SGD+Momentum": 5081.37602883
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 12,
+          "id": "bbob_f12_d10",
+          "median_gap": {
+            "GNCO-1M": 4.905e-05,
+            "L-BFGS": 6.71e-06,
+            "AdamW": 1649686.94154871,
+            "Muon": 634269.40722937,
+            "Schedule-Free": 10318103.11355351,
+            "SGD+Momentum": 32706.84022149
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 13,
+          "id": "bbob_f13_d10",
+          "median_gap": {
+            "GNCO-1M": 8.21143919,
+            "L-BFGS": 6.08807495,
+            "AdamW": 2.7519878,
+            "Muon": 78.23654917,
+            "Schedule-Free": 130.25003678,
+            "SGD+Momentum": 82.70741749
+          },
+          "winner": "AdamW",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 14,
+          "id": "bbob_f14_d10",
+          "median_gap": {
+            "GNCO-1M": 4.935e-05,
+            "L-BFGS": 3.392e-05,
+            "AdamW": 0.85250666,
+            "Muon": 2.95561039,
+            "Schedule-Free": 3.8320561,
+            "SGD+Momentum": 0.00334479
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 15,
+          "id": "bbob_f15_d10",
+          "median_gap": {
+            "GNCO-1M": 248.73130416,
+            "L-BFGS": 235.79730333,
+            "AdamW": 235.79773389,
+            "Muon": 183.64591714,
+            "Schedule-Free": 235.79761576,
+            "SGD+Momentum": 192.07316903
+          },
+          "winner": "Muon",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 16,
+          "id": "bbob_f16_d10",
+          "median_gap": {
+            "GNCO-1M": 42.85085545,
+            "L-BFGS": 51.41757016,
+            "AdamW": 53.0971234,
+            "Muon": 28.09513512,
+            "Schedule-Free": 60.53781938,
+            "SGD+Momentum": 41.01450027
+          },
+          "winner": "Muon",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 17,
+          "id": "bbob_f17_d10",
+          "median_gap": {
+            "GNCO-1M": 7.89329796,
+            "L-BFGS": 7.89329801,
+            "AdamW": 7.78082572,
+            "Muon": 8.02739278,
+            "Schedule-Free": 7.78246505,
+            "SGD+Momentum": 4.69885868
+          },
+          "winner": "SGD+Momentum",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 18,
+          "id": "bbob_f18_d10",
+          "median_gap": {
+            "GNCO-1M": 27.63362238,
+            "L-BFGS": 24.72416502,
+            "AdamW": 26.69654146,
+            "Muon": 28.68132548,
+            "Schedule-Free": 27.05534906,
+            "SGD+Momentum": 32.56065411
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 19,
+          "id": "bbob_f19_d10",
+          "median_gap": {
+            "GNCO-1M": 0.01570765,
+            "L-BFGS": 0.01570768,
+            "AdamW": 0.09022531,
+            "Muon": 0.25037374,
+            "Schedule-Free": 0.25037374,
+            "SGD+Momentum": 0.25037374
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 20,
+          "id": "bbob_f20_d10",
+          "median_gap": {
+            "GNCO-1M": 2.3609824,
+            "L-BFGS": 2.36098372,
+            "AdamW": 1.70741629,
+            "Muon": 3.00378238,
+            "Schedule-Free": 3.80204764,
+            "SGD+Momentum": 2.96634461
+          },
+          "winner": "AdamW",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 21,
+          "id": "bbob_f21_d10",
+          "median_gap": {
+            "GNCO-1M": 6.65855057,
+            "L-BFGS": 6.65855386,
+            "AdamW": 6.75827975,
+            "Muon": 9.8729145,
+            "Schedule-Free": 7.04794187,
+            "SGD+Momentum": 6.65865593
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 22,
+          "id": "bbob_f22_d10",
+          "median_gap": {
+            "GNCO-1M": 1.95499886,
+            "L-BFGS": 1.95499891,
+            "AdamW": 2.06548784,
+            "Muon": 6.43809234,
+            "Schedule-Free": 2.5725709,
+            "SGD+Momentum": 1.95785163
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "fid": 23,
+          "id": "bbob_f23_d10",
+          "median_gap": {
+            "GNCO-1M": 2.80917933,
+            "L-BFGS": 4.04529047,
+            "AdamW": 3.94252788,
+            "Muon": 3.89753176,
+            "Schedule-Free": 2.10416089,
+            "SGD+Momentum": 6.37530944
+          },
+          "winner": "Schedule-Free",
+          "gnco_rank1": false
+        },
+        {
+          "fid": 24,
+          "id": "bbob_f24_d10",
+          "median_gap": {
+            "GNCO-1M": 60.79881831,
+            "L-BFGS": 56.8312666,
+            "AdamW": 61.65783963,
+            "Muon": 100.17346752,
+            "Schedule-Free": 62.88964878,
+            "SGD+Momentum": 127.08736381
+          },
+          "winner": "L-BFGS",
+          "gnco_rank1": false
+        }
+      ]
+    },
+    "uci": {
+      "suite": "uci_mlp",
+      "sklearn_version": "1.10.0",
+      "zero_posthoc_offset": true,
+      "datasets": [
+        {
+          "dataset": "uci_digits",
+          "n_samples": 1797,
+          "n_features": 64,
+          "n_classes": 10,
+          "mlp_dim": 1210,
+          "seeds": 5,
+          "max_evals": 80,
+          "methods": {
+            "GNCO-1M": {
+              "train_loss_mean": 0.013741,
+              "train_loss_std": 0.000296,
+              "test_acc_mean_pct": 96.83,
+              "test_acc_std_pct": 0.96
+            },
+            "L-BFGS": {
+              "train_loss_mean": 0.012562,
+              "train_loss_std": 0.000241,
+              "test_acc_mean_pct": 97.0,
+              "test_acc_std_pct": 0.83
+            },
+            "AdamW": {
+              "train_loss_mean": 0.024785,
+              "train_loss_std": 0.000547,
+              "test_acc_mean_pct": 95.78,
+              "test_acc_std_pct": 0.73
+            },
+            "Muon": {
+              "train_loss_mean": 0.044173,
+              "train_loss_std": 0.002673,
+              "test_acc_mean_pct": 94.06,
+              "test_acc_std_pct": 0.84
+            },
+            "Schedule-Free": {
+              "train_loss_mean": 0.025835,
+              "train_loss_std": 0.0017,
+              "test_acc_mean_pct": 95.67,
+              "test_acc_std_pct": 1.29
+            },
+            "SGD+Momentum": {
+              "train_loss_mean": 0.844874,
+              "train_loss_std": 0.017806,
+              "test_acc_mean_pct": 82.61,
+              "test_acc_std_pct": 1.25
+            }
+          }
+        },
+        {
+          "dataset": "uci_breast_cancer",
+          "n_samples": 569,
+          "n_features": 30,
+          "n_classes": 2,
+          "mlp_dim": 530,
+          "seeds": 5,
+          "max_evals": 80,
+          "methods": {
+            "GNCO-1M": {
+              "train_loss_mean": 0.004605,
+              "train_loss_std": 0.000856,
+              "test_acc_mean_pct": 97.72,
+              "test_acc_std_pct": 0.43
+            },
+            "L-BFGS": {
+              "train_loss_mean": 0.003649,
+              "train_loss_std": 0.000209,
+              "test_acc_mean_pct": 97.37,
+              "test_acc_std_pct": 0.78
+            },
+            "AdamW": {
+              "train_loss_mean": 0.015111,
+              "train_loss_std": 0.001873,
+              "test_acc_mean_pct": 98.25,
+              "test_acc_std_pct": 0.55
+            },
+            "Muon": {
+              "train_loss_mean": 0.0092,
+              "train_loss_std": 0.000295,
+              "test_acc_mean_pct": 97.89,
+              "test_acc_std_pct": 0.7
+            },
+            "Schedule-Free": {
+              "train_loss_mean": 0.015611,
+              "train_loss_std": 0.00334,
+              "test_acc_mean_pct": 98.07,
+              "test_acc_std_pct": 0.66
+            },
+            "SGD+Momentum": {
+              "train_loss_mean": 0.084442,
+              "train_loss_std": 0.003108,
+              "test_acc_mean_pct": 97.54,
+              "test_acc_std_pct": 0.86
+            }
+          }
+        }
+      ]
+    },
+    "mgh": {
+      "suite": "more_garbow_hillstrom_1981",
+      "max_evals": 100,
+      "seed": 42,
+      "zero_posthoc_offset": true,
+      "gnco_rank1_wins": 10,
+      "total_functions": 10,
+      "gnco_win_rate_vs": {
+        "L-BFGS": "10/10 (100.0%)",
+        "AdamW": "10/10 (100.0%)",
+        "Schedule-Free": "10/10 (100.0%)"
+      },
+      "problems": [
+        {
+          "problem": "mgh_helical_valley",
+          "dim": 3,
+          "fun": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 0.0,
+            "AdamW": 4.3403883992,
+            "Schedule-Free": 3.4128955849
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_powell_singular",
+          "dim": 4,
+          "fun": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 2.39e-08,
+            "AdamW": 6.5874713487,
+            "Schedule-Free": 9.348458602
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_wood",
+          "dim": 4,
+          "fun": {
+            "GNCO-1M": 3.2671585792,
+            "L-BFGS": 7.8769549879,
+            "AdamW": 12.3456430711,
+            "Schedule-Free": 221.0674127669
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_brown_almost_linear",
+          "dim": 10,
+          "fun": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 0.0,
+            "AdamW": 3.43827e-05,
+            "Schedule-Free": 0.0001480368
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_watson",
+          "dim": 6,
+          "fun": {
+            "GNCO-1M": 0.0022876701,
+            "L-BFGS": 0.0022876701,
+            "AdamW": 0.0188999823,
+            "Schedule-Free": 0.2035358679
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_penalty_1",
+          "dim": 10,
+          "fun": {
+            "GNCO-1M": 7.08765e-05,
+            "L-BFGS": 7.44664e-05,
+            "AdamW": 13634.627830135,
+            "Schedule-Free": 35220.9905585113
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_penalty_2",
+          "dim": 4,
+          "fun": {
+            "GNCO-1M": 9.4206e-06,
+            "L-BFGS": 9.7336e-06,
+            "AdamW": 1.19594e-05,
+            "Schedule-Free": 0.0005453632
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_variably_dimensioned",
+          "dim": 10,
+          "fun": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 0.0,
+            "AdamW": 1.0698088094,
+            "Schedule-Free": 127.5100675096
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_trigonometric",
+          "dim": 10,
+          "fun": {
+            "GNCO-1M": 2.79506e-05,
+            "L-BFGS": 2.79509e-05,
+            "AdamW": 2.80851e-05,
+            "Schedule-Free": 2.79706e-05
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        },
+        {
+          "problem": "mgh_broyden_tridiagonal",
+          "dim": 10,
+          "fun": {
+            "GNCO-1M": 0.0,
+            "L-BFGS": 1e-10,
+            "AdamW": 0.0002517959,
+            "Schedule-Free": 0.002978188
+          },
+          "winner": "GNCO-1M",
+          "gnco_rank1": true
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 11.015
+}

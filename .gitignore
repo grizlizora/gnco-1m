@@ -1,0 +1,22 @@
+# Build & caches
+target/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.dylib
+*.dll
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.env
+uv.lock
+*.log
+artifacts/
+cpp/cec2013_bridge/libcec2013_bridge.*
+tests/cabi_smoke_bin

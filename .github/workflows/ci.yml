@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+          - name: macOS ARM64
+            os: macos-latest
+          - name: Windows x86_64
+            os: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.98.0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+
+      - name: Set up Python 3.12 virtual environment
+        shell: bash
+        run: |
+          uv venv --python 3.12 .venv
+          if [ "${RUNNER_OS}" = "Windows" ]; then
+            VENV_PY=".venv/Scripts/python.exe"
+          else
+            VENV_PY=".venv/bin/python"
+          fi
+          uv pip install --python "$VENV_PY" numpy scipy sympy maturin pytest ruff mypy coco-experiment scikit-learn
+
+      - name: Run Rust core tests & build C ABI
+        shell: bash
+        run: |
+          cargo test -p gnco-core -p gnco-cabi --quiet
+          cargo build --release -p gnco-cabi
+
+      - name: Build native PyO3 wheel via maturin
+        shell: bash
+        run: |
+          if [ "${RUNNER_OS}" = "Windows" ]; then
+            export VIRTUAL_ENV="$(pwd -W)/.venv"
+            .venv/Scripts/maturin.exe develop --release
+          else
+            export VIRTUAL_ENV="$(pwd)/.venv"
+            .venv/bin/maturin develop --release
+          fi
+
+      - name: Run pytest, ruff, mypy, and external benchmark smoke
+        shell: bash
+        run: |
+          if [ "${RUNNER_OS}" = "Windows" ]; then
+            VENV_BIN=".venv/Scripts"
+          else
+            VENV_BIN=".venv/bin"
+          fi
+          "$VENV_BIN/pytest" tests/ -k "not cec2013" -q
+          "$VENV_BIN/ruff" check python/ tests/
+          "$VENV_BIN/mypy" python/gnco_1m/
+          "$VENV_BIN/gnco-1m" external-bench --suites mgh,uci --output /tmp/ci_external_smoke.json

@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "git_sha": "ea0b799",
+  "pytest_rc": 0,
+  "rust_native": true,
+  "device": {
+    "backend": "cuda",
+    "arch": "x86_64",
+    "os_name": "Linux",
+    "triton_available": true,
+    "torch_available": true,
+    "jax_available": true,
+    "torch_device": "cuda:0",
+    "jax_platform": "gpu",
+    "vendor": "nvidia",
+    "device_name": "NVIDIA L4",
+    "fp64_supported": true,
+    "bf16_supported": true
+  },
+  "mem_bytes": 23659151360,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0",
+    "jax": "0.11.1"
+  },
+  "checks": {
+    "jax": {
+      "zero_host_callbacks": true,
+      "bf16_state_fp32": true,
+      "bf16_step_dtype": "bfloat16",
+      "passed": true
+    },
+    "cuda_rocm": {
+      "passed": true,
+      "parity_fp32_max_err": 3.129243850708008e-07,
+      "parity_fp32_mean_err": 4.821088239737037e-08,
+      "parity_bf16_max_err": 0.0001068115234375,
+      "parity_bf16_mean_err": 2.119486453011632e-08,
+      "cuda_graph_capture": true
+    }
+  },
+  "scaling": [
+    {
+      "dim": 1000000,
+      "dtype": "float32",
+      "backend": "triton",
+      "gnco_ms": 0.1804,
+      "adamw_ms": 0.1265,
+      "ratio_vs_adamw": 1.426,
+      "est_gb_s": 377.04
+    },
+    {
+      "dim": 10000000,
+      "dtype": "float32",
+      "backend": "triton",
+      "gnco_ms": 3.0844,
+      "adamw_ms": 1.2104,
+      "ratio_vs_adamw": 2.548,
+      "est_gb_s": 220.46
+    },
+    {
+      "dim": 50000000,
+      "dtype": "float32",
+      "backend": "triton",
+      "gnco_ms": 14.8508,
+      "adamw_ms": 5.9986,
+      "ratio_vs_adamw": 2.476,
+      "est_gb_s": 228.94
+    }
+  ],
+  "mini_gpt": {
+    "device": "cuda:0",
+    "n_params": 3297792,
+    "n_tokens": 131072,
+    "n_layers": 4,
+    "d_model": 256,
+    "seq_len": 64,
+    "batch_size": 32,
+    "steps": 120,
+    "stochastic_minibatch": true,
+    "methods": {
+      "GNCO-1M": {
+        "init_val_loss": 5.5889,
+        "final_train_loss": 2.2963,
+        "final_val_loss": 2.6359,
+        "ms_per_step": 14.923,
+        "state_mb": 12.5977
+      },
+      "GNCO-1M-INT8": {
+        "init_val_loss": 5.5889,
+        "final_train_loss": 2.2854,
+        "final_val_loss": 2.6422,
+        "ms_per_step": 31.566,
+        "state_mb": 3.2249
+      },
+      "AdamW": {
+        "init_val_loss": 5.5889,
+        "final_train_loss": 2.7896,
+        "final_val_loss": 2.9547,
+        "ms_per_step": 7.628,
+        "state_mb": 25.1603
+      },
+      "Muon": {
+        "init_val_loss": 5.5889,
+        "final_train_loss": 2.4626,
+        "final_val_loss": 2.7777,
+        "ms_per_step": 25.523,
+        "state_mb": 12.5977
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "gnco-cabi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "gnco"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+gnco-core = { path = "../gnco-core" }
+
+[lints]
+workspace = true
